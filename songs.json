@@ -22,7 +22,11 @@
       "hard rock",
       "sleaze rock"
     ],
-    "streaming": {}
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "youtubeMusic": ""
+    }
   },
   {
     "id": "nightstrike-while-the-city-sleeps",
