@@ -47,7 +47,11 @@
     "includeOnHomepage": false,
     "explicit": false,
     "tags": [],
-    "streaming": {}
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "youtubeMusic": ""
+    }
   },
   {
     "id": "nightstrike-the-storm-never-sleeps",
@@ -71,7 +75,11 @@
       "glam metal",
       "arena rock"
     ],
-    "streaming": {}
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "youtubeMusic": ""
+    }
   },
   {
     "id": "nightstrike-standing-on-the-edge",
@@ -92,7 +100,11 @@
     "includeOnHomepage": false,
     "explicit": false,
     "tags": [],
-    "streaming": {}
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "youtubeMusic": ""
+    }
   },
   {
     "id": "nightstrike-don-t-waste-my-time",
@@ -102,7 +114,7 @@
     "album": "High Voltage",
     "trackNumber": 5,
     "albumOrder": 5,
-    "albumCover": "",
+    "albumCover": "images/covers/nightstrike-high-voltage-ALBUM-cover.png",
     "type": "single",
     "isLatest": true,
     "cover": "images/covers/nightstrike-don-t-waste-my-time-cover.png",
@@ -113,6 +125,10 @@
     "includeOnHomepage": true,
     "explicit": false,
     "tags": [],
-    "streaming": {}
+    "streaming": {
+      "spotify": "",
+      "apple": "",
+      "youtubeMusic": ""
+    }
   }
 ]

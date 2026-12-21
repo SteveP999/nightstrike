@@ -10,7 +10,7 @@ gtag('js', new Date());
 gtag('config', 'G-4PCFSEQJZ1');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NightStrike — Hard Rock / Sleaze Rock</title>
+<title>NightStrike â Hard Rock / Sleaze Rock</title>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,6 +125,7 @@ a{color:inherit}
 }
 .stage-logo img{
   width:min(1900px,99vw);
+  max-width:94vw !important;  /* size overrides set width:auto; this keeps the logo on screen */
   max-height:820px;
   object-fit:contain;
   mix-blend-mode:screen;
@@ -225,6 +226,9 @@ a{color:inherit}
 .album-header-row .album-badge{margin-bottom:0;flex-shrink:0}
 .album-title{font-family:'Anton',serif;font-size:clamp(1.4rem,2.8vw,2.2rem);font-weight:400;color:var(--white);line-height:1.15;margin-bottom:0}
 .album-artist-inline{font-family:'Barlow Condensed',serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.album-share-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;background:transparent;border:1px solid var(--line);color:var(--accent);cursor:pointer;flex-shrink:0}
+.album-share-btn svg{width:13px;height:13px;fill:currentColor}
+.album-share-btn:hover{opacity:.7}
 .album-badge{font-family:'Barlow Condensed',serif;display:inline-block;font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:.28rem .85rem;margin-bottom:1.2rem}
 .latest-title{font-family:'Anton',serif;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:400;color:var(--white);line-height:1.12;margin-bottom:.4rem;text-transform:uppercase}
 .latest-sub,.album-artist{font-family:'Barlow Condensed',serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
@@ -412,6 +416,13 @@ a{color:inherit}
   height:100%;
   display:block;
 }
+.video-embed-wrap.tall{aspect-ratio:9 / 16 !important;width:min(100%, calc(80vh * 9 / 16));margin:0 auto}
+.excl-wrap{position:relative;aspect-ratio:16 / 9;background:#000;overflow:hidden}
+.excl-wrap.tall{aspect-ratio:9 / 16;width:min(100%, calc(80vh * 9 / 16));margin:0 auto}
+.excl-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.excl-card{border-color:var(--accent)!important}
+.excl-tag{display:inline-block;font-family:sans-serif;font-size:.55em;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--accent);color:#000;padding:.25em .65em;margin-right:.6em;vertical-align:middle;border-radius:2px}
+.excl-badge{border-color:var(--accent)!important;color:var(--accent)!important}
 .video-card-title{
   font-family:'Anton',serif;
   font-size:1.2rem;
@@ -441,6 +452,7 @@ a{color:inherit}
 .p-btn-row{display:flex;align-items:center;gap:1.2rem}
 .p-btn{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:.9rem;padding:.25rem;transition:color .2s}
 .p-btn:hover{color:var(--accent-lt)}
+.p-btn.active{color:var(--accent)}
 #p-playbtn{width:36px;height:36px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .progress-wrap{height:4px;background:color-mix(in srgb,var(--accent) 14%, transparent);width:100%;max-width:520px;cursor:pointer}
 .progress-fill{height:100%;width:0;background:linear-gradient(to right,var(--accent),var(--accent-lt))}
@@ -910,7 +922,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:4rem 2re
 
 @media(min-width:601px){
 @media(max-width:600px){
-  /* ── Phone layout ── */
+  /* ââ Phone layout ââ */
   .latest-inner{
     display:flex !important;
     flex-direction:column !important;
@@ -1029,7 +1041,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:4rem 2re
 footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var(--video-bg) center center / cover fixed no-repeat,transparent!important;padding:2.35rem 2rem 2.75rem!important;}
 } /* end @media min-width:601px */
 
-/* ═══ PHONE FINAL OVERRIDE (max-width:600px) - wins over everything ═══ */
+/* âââ PHONE FINAL OVERRIDE (max-width:600px) - wins over everything âââ */
 @media only screen and (max-width:600px){
   /* Album layout - force flex column for ALL variants */
   .album-layout{
@@ -1111,6 +1123,21 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
   .latest-info{order:1!important;width:100%!important}
 }
 
+.egg-badge{background:transparent;border:1px solid var(--line);color:var(--accent);cursor:pointer;font-size:1rem;padding:.3rem .6rem;margin-left:.75rem;border-radius:4px}
+.egg-badge:hover{background:var(--accent-glow)}
+.egg-player-hint{background:none;border:none;color:var(--accent);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;cursor:pointer;padding:0;margin-top:.3rem;display:none}
+.egg-alt-btn{display:flex !important;align-items:center;justify-content:center;width:28px;height:28px;padding:0;background:transparent;border:1px dashed var(--accent);color:var(--accent);font-size:.6rem;cursor:pointer;margin-left:.4rem}
+.egg-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.egg-modal{position:relative;max-width:420px;width:100%;background:var(--black);border:1px solid var(--accent);padding:2rem;color:var(--cream)}
+.egg-modal-close{position:absolute;top:.5rem;right:.75rem;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer}
+.egg-modal h3{margin:0 0 1rem;font-size:1rem;letter-spacing:.03em;line-height:1.4}
+.egg-modal input{width:100%;margin-bottom:.6rem;padding:.5rem;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--cream);box-sizing:border-box}
+.egg-modal button.egg-submit{background:var(--accent);color:var(--black);border:none;padding:.6rem 1.2rem;cursor:pointer;font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em}
+.egg-modal .egg-hint-link{display:inline-block;margin:.25rem 0 .5rem;font-size:.7rem;text-decoration:underline;cursor:pointer;color:var(--accent)}
+.egg-modal .egg-feedback{font-size:.78rem;margin-top:.5rem;min-height:1.1em}
+.egg-toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--black);border:1px solid var(--accent);color:var(--cream);padding:.6rem 1.2rem;font-size:.78rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:998;max-width:90vw;text-align:center}
+.egg-toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+
 /* HTR-MENU: hero logo size override */
 .stage-logo img{max-height:340px !important;width:auto !important;max-width:94vw !important;}
 @media (max-width:768px){.stage-logo img{max-height:300px !important;width:auto !important;max-width:92vw !important;}}
@@ -1183,6 +1210,7 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
     <div>
       <div id="p-title" class="p-title"></div>
       <div id="p-sub" class="p-sub"></div>
+      <button id="egg-player-hint" class="egg-player-hint" onclick="eggHintForCurrentSong()" style="display:none">Need a hint?</button>
     </div>
   </div>
   <div class="p-controls">
@@ -1190,6 +1218,7 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
       <button class="p-btn" onclick="prevTrack()">&#9664;&#9664;</button>
       <button id="p-playbtn" onclick="togglePlay()">&#9654;</button>
       <button class="p-btn" onclick="nextTrack()">&#9654;&#9654;</button>
+      <button id="shuffle-btn" class="p-btn" onclick="toggleShuffle()" title="Shuffle all songs">&#128256;</button>
     </div>
     <div class="progress-wrap" onclick="seek(event)"><div id="progress-fill" class="progress-fill"></div></div>
     <div style="display:flex;justify-content:space-between;width:100%;max-width:520px">
@@ -1200,13 +1229,66 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
   <div class="p-extra"><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85"></div>
 </div>
 
+<div id="egg-modal-backdrop" class="egg-modal-backdrop" style="display:none" onclick="if(event.target===this) closeEggModal()">
+  <div class="egg-modal">
+    <button class="egg-modal-close" onclick="closeEggModal()" aria-label="Close">&times;</button>
+    <div id="egg-modal-body"></div>
+  </div>
+</div>
+
 <audio id="audio"></audio>
-<script id="artist-data" type="application/json">{"artist":{"id":"nightstrike","name":"NightStrike","genre":"Hard Rock / Sleaze Rock","tagline":"Bringing 1987 back whether you're ready or not","bio":"Bringing 1987 back whether you're ready or not","theme":"night_rock","logo":"images/logos/nightstrike-logo.png","hero":"images/artist/nightstrike-hero-photo.png","discographyBg":"images/artist/nightstrike-discography-bg.png","videoBg":"images/artist/nightstrike-video-bg.png","photos":["images/artist/nightstrike-photo-1.png","images/artist/nightstrike-photo-2.png","images/artist/nightstrike-photo-3.png"]},"latest":{"title":"Standing on the Edge","artist":"NightStrike","album":"High Voltage","type":"Latest Single","cover":"images/covers/nightstrike-standing-on-the-edge-cover.png","image":"images/covers/nightstrike-standing-on-the-edge-cover.png","audio":"https://www.dropbox.com/scl/fi/jwyttensje1a6agoxmgq2/nightstrike-standing-on-the-edge-MP3-mastered.mp3?rlkey=610cja0b7pllugc2r74nnxoi8&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/jwyttensje1a6agoxmgq2/nightstrike-standing-on-the-edge-MP3-mastered.mp3?rlkey=610cja0b7pllugc2r74nnxoi8&raw=1","videos":[]},"songs":[{"id":"nightstrike-crash-and-burn","num":"01","title":"Crash and Burn","artist":"NightStrike","album":"High Voltage","trackNumber":1,"albumOrder":1,"albumCover":"images/covers/nightstrike-high-voltage-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/nightstrike-crash-and-burn-cover.png","audio":"https://www.dropbox.com/scl/fi/pdk6fd86ja75lrfd862i9/nightstrike-crash-and-burn-mp3.mp3?rlkey=65gjedmk6v53dxnyhfwyjwc83&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/pdk6fd86ja75lrfd862i9/nightstrike-crash-and-burn-mp3.mp3?rlkey=65gjedmk6v53dxnyhfwyjwc83&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":["glam metal","hard rock","sleaze rock"],"streaming":{"spotify":"","apple":"","youtubeMusic":""}},{"id":"nightstrike-while-the-city-sleeps","num":"02","title":"While The City Sleeps","artist":"NightStrike","album":"High Voltage","trackNumber":2,"albumOrder":2,"albumCover":"images/covers/nightstrike-high-voltage-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/nightstrike-while-the-city-sleeps-cover.png","audio":"https://www.dropbox.com/scl/fi/a308cgw7d3jffbdnungpx/nightstrike-while-the-city-sleeps-mp3.mp3?rlkey=8cfqd4tjs2kz9xao36qfv48bt&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/a308cgw7d3jffbdnungpx/nightstrike-while-the-city-sleeps-mp3.mp3?rlkey=8cfqd4tjs2kz9xao36qfv48bt&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"nightstrike-the-storm-never-sleeps","num":"03","title":"The Storm Never Sleeps","artist":"NightStrike","album":"High Voltage","trackNumber":3,"albumOrder":3,"albumCover":"images/covers/nightstrike-high-voltage-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/nightstrike-the-storm-never-sleeps-cover.png","audio":"https://www.dropbox.com/scl/fi/xzj3myi8pt4ulsd2dvfrl/nightstrike-the-storm-never-sleeps-mp3.mp3?rlkey=e4vl08mxg5mb2m3m2yt4zvq3c&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/xzj3myi8pt4ulsd2dvfrl/nightstrike-the-storm-never-sleeps-mp3.mp3?rlkey=e4vl08mxg5mb2m3m2yt4zvq3c&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":["glam metal","arena rock"],"streaming":{}},{"id":"nightstrike-standing-on-the-edge","num":"04","title":"Standing on the Edge","artist":"NightStrike","album":"High Voltage","trackNumber":4,"albumOrder":4,"albumCover":"images/covers/nightstrike-high-voltage-ALBUM-cover.png","type":"single","isLatest":false,"cover":"images/covers/nightstrike-standing-on-the-edge-cover.png","audio":"https://www.dropbox.com/scl/fi/jwyttensje1a6agoxmgq2/nightstrike-standing-on-the-edge-MP3-mastered.mp3?rlkey=610cja0b7pllugc2r74nnxoi8&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/jwyttensje1a6agoxmgq2/nightstrike-standing-on-the-edge-MP3-mastered.mp3?rlkey=610cja0b7pllugc2r74nnxoi8&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":false,"explicit":false,"tags":[],"streaming":{}},{"id":"nightstrike-don-t-waste-my-time","num":"05","title":"Don't Waste My Time","artist":"NightStrike","album":"High Voltage","trackNumber":5,"albumOrder":5,"albumCover":"","type":"single","isLatest":true,"cover":"images/covers/nightstrike-don-t-waste-my-time-cover.png","audio":"https://www.dropbox.com/scl/fi/zkqhwww1ap4rafob23z2t/nightstrike-dont-waste-my-time-MP3-mastered.mp3?rlkey=huimwman4gc479t3dnf6qwyys&raw=1","audioSrc":"https://www.dropbox.com/scl/fi/zkqhwww1ap4rafob23z2t/nightstrike-dont-waste-my-time-MP3-mastered.mp3?rlkey=huimwman4gc479t3dnf6qwyys&raw=1","videos":[],"includeOnRadio":false,"includeOnHomepage":true,"explicit":false,"tags":[],"streaming":{}}],"hasVideoSection":true}</script>
+<script id="artist-data" type="application/json">{"artist": {"id": "nightstrike", "name": "NightStrike", "genre": "Hard Rock / Sleaze Rock", "tagline": "Bringing 1987 back whether you're ready or not", "bio": "Bringing 1987 back whether you're ready or not", "theme": "night_rock", "logo": "images/logos/nightstrike-logo.png", "hero": "images/artist/nightstrike-hero-photo.png", "discographyBg": "images/artist/nightstrike-discography-bg.png", "videoBg": "images/artist/nightstrike-video-bg.png", "photos": ["images/artist/nightstrike-photo-1.png", "images/artist/nightstrike-photo-2.png", "images/artist/nightstrike-photo-3.png"]}, "latest": {"title": "Don't Waste My Time", "artist": "NightStrike", "album": "High Voltage", "type": "Latest Single", "cover": "images/covers/nightstrike-don-t-waste-my-time-cover.png", "image": "images/covers/nightstrike-don-t-waste-my-time-cover.png", "audio": "https://www.dropbox.com/scl/fi/zkqhwww1ap4rafob23z2t/nightstrike-dont-waste-my-time-MP3-mastered.mp3?rlkey=huimwman4gc479t3dnf6qwyys&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/zkqhwww1ap4rafob23z2t/nightstrike-dont-waste-my-time-MP3-mastered.mp3?rlkey=huimwman4gc479t3dnf6qwyys&raw=1", "videos": []}, "songs": [{"id": "nightstrike-crash-and-burn", "num": "01", "title": "Crash and Burn", "artist": "NightStrike", "album": "High Voltage", "trackNumber": 1, "albumOrder": 1, "albumCover": "images/covers/nightstrike-high-voltage-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/nightstrike-crash-and-burn-cover.png", "audio": "https://www.dropbox.com/scl/fi/pdk6fd86ja75lrfd862i9/nightstrike-crash-and-burn-mp3.mp3?rlkey=65gjedmk6v53dxnyhfwyjwc83&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/pdk6fd86ja75lrfd862i9/nightstrike-crash-and-burn-mp3.mp3?rlkey=65gjedmk6v53dxnyhfwyjwc83&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": ["glam metal", "hard rock", "sleaze rock"], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "nightstrike-while-the-city-sleeps", "num": "02", "title": "While The City Sleeps", "artist": "NightStrike", "album": "High Voltage", "trackNumber": 2, "albumOrder": 2, "albumCover": "images/covers/nightstrike-high-voltage-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/nightstrike-while-the-city-sleeps-cover.png", "audio": "https://www.dropbox.com/scl/fi/a308cgw7d3jffbdnungpx/nightstrike-while-the-city-sleeps-mp3.mp3?rlkey=8cfqd4tjs2kz9xao36qfv48bt&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/a308cgw7d3jffbdnungpx/nightstrike-while-the-city-sleeps-mp3.mp3?rlkey=8cfqd4tjs2kz9xao36qfv48bt&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "nightstrike-the-storm-never-sleeps", "num": "03", "title": "The Storm Never Sleeps", "artist": "NightStrike", "album": "High Voltage", "trackNumber": 3, "albumOrder": 3, "albumCover": "images/covers/nightstrike-high-voltage-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/nightstrike-the-storm-never-sleeps-cover.png", "audio": "https://www.dropbox.com/scl/fi/xzj3myi8pt4ulsd2dvfrl/nightstrike-the-storm-never-sleeps-mp3.mp3?rlkey=e4vl08mxg5mb2m3m2yt4zvq3c&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/xzj3myi8pt4ulsd2dvfrl/nightstrike-the-storm-never-sleeps-mp3.mp3?rlkey=e4vl08mxg5mb2m3m2yt4zvq3c&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": ["glam metal", "arena rock"], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "nightstrike-standing-on-the-edge", "num": "04", "title": "Standing on the Edge", "artist": "NightStrike", "album": "High Voltage", "trackNumber": 4, "albumOrder": 4, "albumCover": "images/covers/nightstrike-high-voltage-ALBUM-cover.png", "type": "single", "isLatest": false, "cover": "images/covers/nightstrike-standing-on-the-edge-cover.png", "audio": "https://www.dropbox.com/scl/fi/jwyttensje1a6agoxmgq2/nightstrike-standing-on-the-edge-MP3-mastered.mp3?rlkey=610cja0b7pllugc2r74nnxoi8&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/jwyttensje1a6agoxmgq2/nightstrike-standing-on-the-edge-MP3-mastered.mp3?rlkey=610cja0b7pllugc2r74nnxoi8&raw=1", "videos": [], "includeOnRadio": true, "includeOnHomepage": false, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}, {"id": "nightstrike-don-t-waste-my-time", "num": "05", "title": "Don't Waste My Time", "artist": "NightStrike", "album": "High Voltage", "trackNumber": 5, "albumOrder": 5, "albumCover": "images/covers/nightstrike-high-voltage-ALBUM-cover.png", "type": "single", "isLatest": true, "cover": "images/covers/nightstrike-don-t-waste-my-time-cover.png", "audio": "https://www.dropbox.com/scl/fi/zkqhwww1ap4rafob23z2t/nightstrike-dont-waste-my-time-MP3-mastered.mp3?rlkey=huimwman4gc479t3dnf6qwyys&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/zkqhwww1ap4rafob23z2t/nightstrike-dont-waste-my-time-MP3-mastered.mp3?rlkey=huimwman4gc479t3dnf6qwyys&raw=1", "videos": [], "includeOnRadio": false, "includeOnHomepage": true, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}], "hasVideoSection": true, "easterEgg": null}</script>
 <script>
 const DATA = JSON.parse(document.getElementById('artist-data').textContent);
 const SONGS = DATA.songs || [];
 let currentIndex = -1;
 const audio = document.getElementById('audio');
+
+// Shuffle All: one randomized pass through every song, no repeats, kept for
+// this browser tab's session (sessionStorage) so it survives navigating the
+// page but resets on a fresh visit. Turning it off returns to the order
+// shown on screen (album order, then track order within each album).
+let shuffleMode = false;
+let shuffleQueue = [];
+let shufflePos = -1;
+function shuffleKey() { return 'htr_shuffle_' + ((DATA.artist && DATA.artist.id) || 'artist'); }
+function buildShuffleQueue() {
+  const idxs = SONGS.map((_, i) => i);
+  for (let i = idxs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = idxs[i]; idxs[i] = idxs[j]; idxs[j] = tmp;
+  }
+  return idxs;
+}
+function saveShuffleState() {
+  try { sessionStorage.setItem(shuffleKey(), JSON.stringify({queue: shuffleQueue, pos: shufflePos})); } catch(e) {}
+}
+function restoreShuffleState() {
+  try {
+    const raw = sessionStorage.getItem(shuffleKey());
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!Array.isArray(saved.queue) || saved.queue.length !== SONGS.length) return;
+    shuffleQueue = saved.queue;
+    shufflePos = typeof saved.pos === 'number' ? saved.pos : -1;
+    shuffleMode = true;
+    const btn = document.getElementById('shuffle-btn');
+    if (btn) btn.classList.add('active');
+  } catch(e) {}
+}
+window.toggleShuffle = function() {
+  shuffleMode = !shuffleMode;
+  const btn = document.getElementById('shuffle-btn');
+  if (shuffleMode) {
+    shuffleQueue = buildShuffleQueue();
+    shufflePos = -1;
+    saveShuffleState();
+    if (btn) btn.classList.add('active');
+  } else {
+    try { sessionStorage.removeItem(shuffleKey()); } catch(e) {}
+    if (btn) btn.classList.remove('active');
+  }
+};
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]));
@@ -1255,10 +1337,29 @@ function updateNowPlayingArt(song) {
     }, 120);
   }
 }
+function ytVideos(song) {
+  return (Array.isArray(song.videos) ? song.videos : []).filter(v => v && !v.exclusive && (v.youtube || v.url || v.href || v.youtube_9));
+}
+function exVideos(song) {
+  return (Array.isArray(song.videos) ? song.videos : []).filter(v => v && v.exclusive && (v.mp4_16 || v.mp4_9));
+}
 function videoUrl(song) {
-  const videos = Array.isArray(song.videos) ? song.videos : [];
-  if (!videos.length) return '';
-  return videos[0].youtube || videos[0].url || videos[0].href || '';
+  const v = ytVideos(song)[0];
+  return v ? (v.youtube || v.url || v.href || v.youtube_9 || '') : '';
+}
+// phones (portrait / narrow) get the vertical YouTube video when there is one, computers the 16:9
+function isTallScreen() {
+  return window.matchMedia('(orientation: portrait)').matches || window.innerWidth < 700;
+}
+function ytPick(song) {
+  const v = ytVideos(song)[0] || {};
+  const wide = v.youtube || v.url || v.href || '', tall = v.youtube_9 || '';
+  const useTall = tall && (isTallScreen() || !wide);
+  return { url: useTall ? tall : wide, tall: !!useTall };
+}
+function exclusiveBadge(song, stop) {
+  if (!exVideos(song).length) return '';
+  return `<a class="track-badge excl-badge" href="#excl-${esc(song.id)}"${stop ? ' onclick="event.stopPropagation()"' : ''}>&#9654; Exclusive Video</a>`;
 }
 function youtubeEmbedUrl(url) {
   const value = String(url || '').trim();
@@ -1281,9 +1382,9 @@ function youtubeEmbedUrl(url) {
   }
 }
 function videoMarkup(song) {
-  const url = videoUrl(song);
-  if (!url) return '<span class="track-badge">Video Coming Soon</span>';
-  return `<a class="track-badge" target="_blank" rel="noreferrer" href="${esc(url)}">Watch Video</a>`;
+  const url = videoUrl(song), ex = exclusiveBadge(song);
+  if (!url && !ex) return '<span class="track-badge">Video Coming Soon</span>';
+  return ex + (url ? ` <a class="track-badge" target="_blank" rel="noreferrer" href="${esc(url)}">Watch Video</a>` : '');
 }
 function renderLatest() {
   const latest = SONGS.find(s => s.isLatest) || SONGS[0];
@@ -1306,6 +1407,23 @@ function renderVideo() {
   const container = document.getElementById('video-render');
   if (!container) return;
 
+  const exItems = [];
+  SONGS.forEach(s => exVideos(s).forEach(v => exItems.push({ song: s, v: v })));
+  exItems.sort((a, b) => (parseInt(a.v.order ?? 9999, 10) - parseInt(b.v.order ?? 9999, 10)) || String(a.song.title || '').localeCompare(String(b.song.title || '')));
+  const seenEx = {};
+  const exHtml = exItems.map(({ song, v }) => {
+    const anchor = seenEx[song.id] ? '' : ` id="excl-${esc(song.id)}"`; seenEx[song.id] = 1;
+    return `
+        <div class="video-card excl-card"${anchor}>
+          <div class="excl-wrap">
+            <video class="excl-video" controls playsinline preload="metadata" poster="${esc(songCover(song))}"
+              data-v16="${esc(v.mp4_16 || '')}" data-v9="${esc(v.mp4_9 || '')}"></video>
+          </div>
+          <div class="video-card-title"><span class="excl-tag">Exclusive</span>${esc(v.title && v.title !== 'Official Video' ? song.title + ' — ' + v.title : song.title)}</div>
+          <div class="video-card-sub" style="padding:0 1rem 1rem">Only here — not on YouTube yet</div>
+        </div>`;
+  }).join('');
+
   const videoSongs = SONGS
     .filter(s => videoUrl(s))
     .sort((a, b) => {
@@ -1314,18 +1432,19 @@ function renderVideo() {
       return parseInt(av, 10) - parseInt(bv, 10) || String(a.title || '').localeCompare(String(b.title || ''));
     });
 
-  if (!videoSongs.length) {
+  if (!videoSongs.length && !exItems.length) {
     container.innerHTML = '<div class="video-coming-soon visible"><div class="play-triangle"></div><strong>Video Coming Soon</strong><span>' + esc(DATA.artist.name) + ' does not have a video assigned yet. The video system is installed and ready.</span></div>';
     return;
   }
 
   container.innerHTML = `
     <div class="video-grid">
+      ${exHtml}
       ${videoSongs.map(song => `
         <div class="video-card video-card-embed">
-          <div class="video-embed-wrap">
+          <div class="video-embed-wrap${ytPick(song).tall ? ' tall' : ''}">
             <iframe
-              src="${esc(youtubeEmbedUrl(videoUrl(song)))}"
+              src="${esc(youtubeEmbedUrl(ytPick(song).url))}"
               title="${esc(song.title)} video"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -1339,11 +1458,60 @@ function renderVideo() {
       `).join('')}
     </div>
   `;
+  setupExclusives();
+}
+// Exclusive videos: phones (portrait / narrow) get the 9:16 file, computers the 16:9 -
+// whichever exists if only one does. Re-checked on rotate/resize unless the video is playing.
+function pickExclusiveSources() {
+  const tall = window.matchMedia('(orientation: portrait)').matches || window.innerWidth < 700;
+  document.querySelectorAll('video.excl-video').forEach(v => {
+    if (!v.paused && v.currentSrc) return;
+    const s16 = v.dataset.v16, s9 = v.dataset.v9;
+    const src = tall ? (s9 || s16) : (s16 || s9);
+    v.parentElement.classList.toggle('tall', src === s9 && !!s9);
+    if (v.getAttribute('src') !== src) { v.setAttribute('src', src); v.load(); }
+  });
+}
+function setupExclusives() {
+  const vids = document.querySelectorAll('video.excl-video');
+  if (!vids.length) return;
+  pickExclusiveSources();
+  vids.forEach(v => v.addEventListener('play', () => {
+    document.querySelectorAll('video.excl-video').forEach(o => { if (o !== v) o.pause(); });
+    if (!audio.paused) togglePlay();                     // pause this site's music player
+    try { new BroadcastChannel('htr-audio').postMessage({type:'artist-play'}); } catch (e) {}   // and HTR Radio
+    try { if (typeof gtag === 'function') gtag('event', 'play_exclusive_video', { artist: DATA.artist.name }); } catch (e) {}
+  }));
+  let t = null;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(pickExclusiveSources, 250); });
+  audio.addEventListener('play', () => document.querySelectorAll('video.excl-video').forEach(v => v.pause()));
 }
 function trackOrder(song) {
   const raw = song.trackNumber ?? song.albumOrder ?? song.num ?? 9999;
   const n = parseInt(raw, 10);
   return Number.isFinite(n) ? n : 9999;
+}
+// Canonical playback order: same grouping + sort as the on-screen tracklist,
+// flattened into one list of SONGS indices. next/prev walk this, never the
+// raw SONGS array order, so playback can't drift from what's displayed.
+function computePlayOrder() {
+  const albums = new Map();
+  SONGS.forEach((song, i) => {
+    const album = song.album || 'Singles';
+    if (!albums.has(album)) albums.set(album, []);
+    albums.get(album).push(i);
+  });
+  const order = [];
+  albums.forEach(idxs => {
+    const sorted = idxs.slice().sort((a, b) => trackOrder(SONGS[a]) - trackOrder(SONGS[b]) || String(SONGS[a].title || '').localeCompare(String(SONGS[b].title || '')));
+    order.push(...sorted);
+  });
+  return order;
+}
+let PLAY_ORDER = [];
+function currentPlayPos() {
+  const pos = PLAY_ORDER.indexOf(currentIndex);
+  return pos === -1 ? 0 : pos;
 }
 function renderAlbums() {
   const root = document.getElementById('albums');
@@ -1361,7 +1529,7 @@ function renderAlbums() {
     albums.get(album).push(song);
   });
 
-  let html = '<div class="discography-header"><div class="section-eyebrow">Latest Releases</div><h2 class="section-title">Discography</h2><div class="rule"></div></div>';
+  let html = '<div class="discography-header"><div class="section-eyebrow">Latest Releases</div><h2 class="section-title">Discography</h2><div class="rule"></div>' + (DATA.easterEgg ? '<button id="egg-badge" class="egg-badge" onclick="openEggModal()" title="Hmm...">' + esc(DATA.easterEgg.badge || 'ðµ') + '</button>' : '') + '</div>';
 
   Array.from(albums.entries()).forEach(([album, songs], idx) => {
     const orderedSongs = [...songs].sort((a, b) => trackOrder(a) - trackOrder(b) || String(a.title || '').localeCompare(String(b.title || '')));
@@ -1369,13 +1537,14 @@ function renderAlbums() {
     const sideClass = idx % 2 ? 'cover-right' : 'cover-left';
 
     const trackRows = orderedSongs.map((song, i) => {
-      const latestBadge = (song.isLatest ? '<span class="track-badge">Latest</span>' : '') + (videoUrl(song) ? ' <a class="track-badge" target="_blank" rel="noreferrer" href="' + esc(videoUrl(song)) + '">Watch Video</a>' : '');
+      const latestBadge = (song.isLatest ? '<span class="track-badge">Latest</span>' : '') + (exVideos(song).length ? ' ' + exclusiveBadge(song) : '') + (videoUrl(song) ? ' <a class="track-badge" target="_blank" rel="noreferrer" href="' + esc(videoUrl(song)) + '">Watch Video</a>' : '');
       return `
         <div class="track-row">
           <div class="track-num">${String(i + 1).padStart(2, '0')}</div>
           <div class="track-title" title="${esc(song.title)}">${esc(song.title)}</div>
           <div class="track-badge-cell">${latestBadge}</div>
           <button class="track-play-btn" onclick="playSongById('${esc(song.id)}')" aria-label="Play ${esc(song.title)}">&#9654;</button>
+          ${eggAltButton(song)}
         </div>
         ${streamingRow(song)}
       `;
@@ -1389,7 +1558,7 @@ function renderAlbums() {
         </div>
         <div class="release-title">${esc(song.title)}</div>
         <div class="release-album">${esc(song.album || '')}</div>
-        ${videoUrl(song) ? `<a class="track-badge" target="_blank" rel="noreferrer" href="${esc(videoUrl(song))}" onclick="event.stopPropagation()">Watch Video</a>` : ''}
+        ${exclusiveBadge(song, true)}${videoUrl(song) ? `<a class="track-badge" target="_blank" rel="noreferrer" href="${esc(videoUrl(song))}" onclick="event.stopPropagation()">Watch Video</a>` : ''}
       </div>
     `).join('');
 
@@ -1425,6 +1594,7 @@ function renderAlbums() {
               <span class="album-badge">Album</span>
               <h2 class="album-title">${esc(album)}</h2>
               <span class="album-artist-inline">${esc(DATA.artist.name)}</span>
+              <button class="album-share-btn" onclick="event.stopPropagation();shareAlbum('${esc(album)}')" title="Share this album" aria-label="Share this album"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button>
             </div>
             <div class="tracklist">${trackRows}</div>
           </div>
@@ -1450,6 +1620,29 @@ window.toggleAlbum = function(slug) {
   if (chevron) chevron.style.transform = isOpen ? 'rotate(-90deg)' : 'rotate(0deg)';
 };
 
+function htrSlugify(text) {
+  text = String(text || '').toLowerCase();
+  text = text.split('&').join('and');
+  text = text.split(String.fromCharCode(39)).join('');
+  text = text.split(String.fromCharCode(8217)).join('');
+  text = text.split(String.fromCharCode(8216)).join('');
+  text = text.replace(/[^a-z0-9]+/g, '-');
+  return text.replace(/^-+|-+$/g, '');
+}
+window.shareAlbum = function(albumName) {
+  var artistSlug = DATA.artist.id;
+  var albumSlug = htrSlugify(albumName);
+  var url = 'https://hellotexasrecords.com/album/' + artistSlug + '/' + albumSlug + '/';
+  var shareTitle = albumName + ' by ' + DATA.artist.name;
+  if (navigator.share) {
+    navigator.share({ title: shareTitle, url: url }).catch(function(){});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function(){ eggToast('Link copied'); }).catch(function(){ eggToast(url); });
+  } else {
+    window.prompt('Copy this link:', url);
+  }
+};
+
 function playLatest() {
   const latest = SONGS.find(s => s.isLatest) || SONGS[0];
   if (latest) playSongById(latest.id);
@@ -1465,7 +1658,7 @@ function playIndex(idx) {
   audio.src = song.audio || song.audioSrc;
   document.getElementById('p-thumb').src = songCover(song);
   document.getElementById('p-title').textContent = song.title;
-  document.getElementById('p-sub').textContent = `${song.artist || DATA.artist.name} • ${song.album || ''}`;
+  document.getElementById('p-sub').textContent = `${song.artist || DATA.artist.name} â¢ ${song.album || ''}`;
   document.getElementById('player').classList.add('visible');
   audio.play();
   try { if (typeof gtag === 'function') gtag('event', 'play_song', { song_id: song.id, song_title: song.title, artist: song.artist || DATA.artist.name, album: song.album || '' }); } catch(e) {}
@@ -1490,8 +1683,27 @@ function togglePlay() {
     document.querySelectorAll('.np-play-pause').forEach(b=>b.innerHTML='&#9654;');
   }
 }
-function nextTrack() { if (SONGS.length) playIndex((currentIndex + 1) % SONGS.length); }
-function prevTrack() { if (SONGS.length) playIndex((currentIndex - 1 + SONGS.length) % SONGS.length); }
+function nextTrack() {
+  if (!SONGS.length || !PLAY_ORDER.length) return;
+  if (shuffleMode) {
+    shufflePos++;
+    if (shufflePos >= shuffleQueue.length) { shuffleQueue = buildShuffleQueue(); shufflePos = 0; }
+    saveShuffleState();
+    playIndex(shuffleQueue[shufflePos]);
+  } else {
+    const pos = (currentPlayPos() + 1) % PLAY_ORDER.length;
+    playIndex(PLAY_ORDER[pos]);
+  }
+}
+function prevTrack() {
+  if (!SONGS.length || !PLAY_ORDER.length) return;
+  if (shuffleMode) {
+    if (shufflePos > 0) { shufflePos--; saveShuffleState(); playIndex(shuffleQueue[shufflePos]); }
+  } else {
+    const pos = (currentPlayPos() - 1 + PLAY_ORDER.length) % PLAY_ORDER.length;
+    playIndex(PLAY_ORDER[pos]);
+  }
+}
 function seek(e) {
   if (!audio.duration) return;
   const rect = e.currentTarget.getBoundingClientRect();
@@ -1515,6 +1727,123 @@ function checkPhotoStrip() {
 renderLatest();
 renderVideo();
 renderAlbums();
+PLAY_ORDER = computePlayOrder();
+restoreShuffleState();
+initEasterEgg();
+
+function eggUnlockKey() {
+  return 'htr_egg_unlocked_' + ((DATA.artist && DATA.artist.id) || 'artist');
+}
+function eggIsUnlocked() {
+  try { return localStorage.getItem(eggUnlockKey()) === '1'; } catch(e) { return false; }
+}
+function eggNormTitle(t) {
+  return String(t || '').toLowerCase()
+    .replace(/\(acoustic\)|\(studio\)|\(original mix\)/g, '')
+    .replace(/[^a-z0-9 ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function eggAltButton(song) {
+  if (!DATA.easterEgg || !eggIsUnlocked()) return '';
+  const alt = DATA.easterEgg.alternates[eggNormTitle(song.title)];
+  if (!alt) return '';
+  var q = String.fromCharCode(39);
+  return '<button class="egg-alt-btn" onclick="event.stopPropagation();playEggAlt(' + q + esc(alt.id) + q + ')" title="Play alternate version" aria-label="Play alternate version of ' + esc(song.title) + '">&#8635;</button>';
+}
+function playEggAlt(id) {
+  if (!DATA.easterEgg) return;
+  const alts = Object.values(DATA.easterEgg.alternates || {});
+  const song = alts.find(function(s) { return s.id === id; });
+  if (!song || !(song.audio || song.audioSrc)) return;
+  currentIndex = -1;
+  audio.src = song.audio || song.audioSrc;
+  document.getElementById('p-thumb').src = songCover(song);
+  document.getElementById('p-title').textContent = song.title;
+  document.getElementById('p-sub').textContent = (song.artist || DATA.artist.name) + ' â¢ ' + (song.album || '') + ' (alt)';
+  document.getElementById('player').classList.add('visible');
+  audio.play();
+  document.getElementById('p-playbtn').innerHTML = '&#10074;&#10074;';
+}
+function eggHintForCurrentSong() {
+  if (!DATA.easterEgg) return;
+  var msg;
+  var song = currentIndex >= 0 ? SONGS[currentIndex] : null;
+  if (song && eggNormTitle(song.title) === DATA.easterEgg.clueSongKey) {
+    msg = DATA.easterEgg.clue2;
+  } else if (song) {
+    msg = DATA.easterEgg.hints[eggNormTitle(song.title)] || DATA.easterEgg.defaultHint;
+  } else {
+    msg = DATA.easterEgg.defaultHint;
+  }
+  eggToast(msg);
+}
+function eggToast(msg) {
+  var el = document.getElementById('egg-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'egg-toast';
+    el.className = 'egg-toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('visible');
+  clearTimeout(window.__eggToastTimer);
+  window.__eggToastTimer = setTimeout(function() { el.classList.remove('visible'); }, 4000);
+}
+function openEggModal() {
+  if (!DATA.easterEgg) return;
+  var body = document.getElementById('egg-modal-body');
+  if (eggIsUnlocked()) {
+    body.innerHTML = '<h3>Found it.</h3><p class="egg-feedback">Already cracked â check the discography for the alternate versions.</p>';
+  } else {
+    body.innerHTML =
+      '<h3>' + esc(DATA.easterEgg.question) + '</h3>' +
+      '<input id="egg-answer-1" type="text" placeholder="First artist">' +
+      '<input id="egg-answer-2" type="text" placeholder="Second artist">' +
+      '<div><span class="egg-hint-link" onclick="eggShowHint()">Need a hint?</span></div>' +
+      '<div id="egg-hint-text" class="egg-feedback"></div>' +
+      '<div><button class="egg-submit" onclick="checkEggAnswer()">Submit</button></div>' +
+      '<div id="egg-feedback" class="egg-feedback"></div>';
+  }
+  document.getElementById('egg-modal-backdrop').style.display = 'flex';
+}
+function closeEggModal() {
+  document.getElementById('egg-modal-backdrop').style.display = 'none';
+}
+var __eggHintStage = 0;
+function eggShowHint() {
+  __eggHintStage++;
+  var el = document.getElementById('egg-hint-text');
+  if (!el) return;
+  if (__eggHintStage === 1) el.textContent = DATA.easterEgg.clue1;
+  else el.textContent = DATA.easterEgg.clue2;
+}
+function eggAnswerMatches(value, group) {
+  var v = String(value || '').toLowerCase().trim();
+  return (group || []).some(function(accepted) { return v === String(accepted).toLowerCase().trim(); });
+}
+function checkEggAnswer() {
+  var a1 = document.getElementById('egg-answer-1').value;
+  var a2 = document.getElementById('egg-answer-2').value;
+  var groups = DATA.easterEgg.answers || [];
+  var ok1 = eggAnswerMatches(a1, groups[0]) || eggAnswerMatches(a2, groups[0]);
+  var ok2 = eggAnswerMatches(a2, groups[1]) || eggAnswerMatches(a1, groups[1]);
+  var fb = document.getElementById('egg-feedback');
+  if (ok1 && ok2) {
+    try { localStorage.setItem(eggUnlockKey(), '1'); } catch(e) {}
+    fb.textContent = 'Got it â the alternate versions are now live in the discography.';
+    renderAlbums();
+    setTimeout(closeEggModal, 1800);
+  } else {
+    fb.textContent = 'Not quite. Try again.';
+  }
+}
+function initEasterEgg() {
+  if (!DATA.easterEgg) return;
+  var hintBtn = document.getElementById('egg-player-hint');
+  if (hintBtn) hintBtn.style.display = 'inline-block';
+}
 </script>
 </body>
 </html>
